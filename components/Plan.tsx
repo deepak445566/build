@@ -16,7 +16,7 @@ export default function Plan({ trace }: { trace?: boolean }) {
   const long = trace ? { pathLength: 1 } : {};
   return (
     <g className="plan">
-      <g className="dims" stroke="#10312b" fill="none" strokeWidth="1">
+      <g className="dims" stroke="#00284c" fill="none" strokeWidth="1">
         {across.map(([a, b, y, text]) => (
           <g key={`x${a}${b}`}>
             <path {...long} d={`M${a * M} ${y * M}H${b * M}${tick(a * M, y * M)}${tick(b * M, y * M)}`} />
@@ -30,10 +30,10 @@ export default function Plan({ trace }: { trace?: boolean }) {
           </g>
         ))}
       </g>
-      <rect {...long} className="outer" width={24 * M} height={14 * M} fill="none" stroke="#10312b" strokeWidth="9" />
-      <path {...long} className="inner" d={walls.map(([a, b, c, d]) => `M${a * M} ${b * M}L${c * M} ${d * M}`).join('')} stroke="#10312b" strokeWidth="5" />
+      <rect {...long} className="outer" width={24 * M} height={14 * M} fill="none" stroke="#00284c" strokeWidth="9" />
+      <path {...long} className="inner" d={walls.map(([a, b, c, d]) => `M${a * M} ${b * M}L${c * M} ${d * M}`).join('')} stroke="#00284c" strokeWidth="5" />
       {windowsX.map(([a, b, y]) => (
-        <g key={`${a}${y}`} className="late" stroke="#10312b">
+        <g key={`${a}${y}`} className="late" stroke="#00284c">
           <rect x={a * M} y={y * M - 4.5} width={(b - a) * M} height="9" fill="#fff" />
           <path d={`M${a * M} ${y * M}H${b * M}`} />
         </g>
@@ -41,11 +41,11 @@ export default function Plan({ trace }: { trace?: boolean }) {
       {doors.map(([x, y, way]) => (
         <g key={`${x}${y}`} className="late">
           <path d={`M${x * M} ${y * M}h${M}`} stroke="#fff" strokeWidth="7" />
-          <path d={`M${x * M} ${y * M}v${way * M}A${M} ${M} 0 0 ${way === 1 ? 0 : 1} ${(x + 1) * M} ${y * M}`} fill="none" stroke="#ff5b1f" strokeWidth="1.5" />
+          <path d={`M${x * M} ${y * M}v${way * M}A${M} ${M} 0 0 ${way === 1 ? 0 : 1} ${(x + 1) * M} ${y * M}`} fill="none" stroke="#005198" strokeWidth="1.5" />
         </g>
       ))}
       <path className="late" d={`M0 ${6.3 * M}V${7.7 * M}M${24 * M} ${6.3 * M}V${7.7 * M}`} stroke="#fff" strokeWidth="11" />
-      <path {...long} className="inner" d={Array.from({ length: 11 }, (_, i) => `M${(16.6 + i * 0.28) * M} ${0.5 * M}v${3.6 * M}`).join('') + `M${16.6 * M} ${2.3 * M}h${2.8 * M}`} stroke="#10312b" fill="none" />
+      <path {...long} className="inner" d={Array.from({ length: 11 }, (_, i) => `M${(16.6 + i * 0.28) * M} ${0.5 * M}v${3.6 * M}`).join('') + `M${16.6 * M} ${2.3 * M}h${2.8 * M}`} stroke="#00284c" fill="none" />
       {rooms.map(([name, area, x, y]) => (
         <g key={name} className="room late">
           <text x={x * M} y={y * M}>{name}</text>

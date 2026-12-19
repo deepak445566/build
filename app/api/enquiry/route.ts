@@ -9,7 +9,7 @@ export async function POST(request: Request) {
   const read = (key: string, max: number) => (typeof body[key] === 'string' ? body[key].trim().slice(0, max) : '');
   if (read('website', 10)) return Response.json({ ok: true }); // filled only by bots
 
-  const labels = { firstName: 'first name', lastName: 'last name', jobTitle: 'job title', company: 'company', email: 'email', phone: 'phone', location: 'project location', message: 'additional details' };
+  const labels = { firstName: 'first name', lastName: 'last name', jobTitle: 'job title', company: 'company', email: 'email', phone: 'phone', location: 'where the building is', message: 'about the building' };
   const answers = Object.fromEntries(Object.keys(labels).map((key) => [key, read(key, key === 'message' ? 4000 : 200)]));
   const missing = Object.entries(labels).filter(([key]) => !answers[key]).map(([, label]) => label);
   if (missing.length) return fail(400, `Please fill in: ${missing.join(', ')}.`);

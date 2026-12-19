@@ -11,24 +11,25 @@ type Side = Wall | 'top';
 type Opening = [wall: Wall, a0: number, a1: number, z0: number, z1: number];
 
 export const MODES = [
-  { id: 'scan', label: 'Scan', note: 'Laser points, coloured by height', time: 7500 },
-  { id: 'model', label: 'Model', note: 'Walls, floors and openings as solid parts', time: 7000 },
-  { id: 'drawing', label: 'Drawing', note: 'Measured lines, ready for a sheet', time: 7500 },
+  { id: 'scan', label: 'Scan', time: 7500 },
+  { id: 'model', label: 'Model', time: 7000 },
+  { id: 'drawing', label: 'Drawing', time: 7500 },
 ] as const;
 
 const TALL = 11.4;
 const MID = [8.1, 4.6];
 const PLATE: Bounds = [-2.5, 18.6, -2, 12, 0, 0];
 const SCANNER = [17.2, 10.6];
-const RAMP: RGB[] = [[47, 140, 128], [66, 178, 138], [156, 198, 90], [255, 194, 61], [255, 143, 43], [255, 91, 31]];
-const INK: RGB = [16, 49, 43];
-const WHITE: RGB = [255, 255, 255];
-const SIGNAL: RGB = [255, 91, 31];
+const RAMP: RGB[] = [[40, 132, 208], [1, 173, 255], [64, 205, 250], [153, 214, 255], [196, 236, 160], [223, 247, 63]];
+// The drawing is a blueprint: pale lines on the navy of the page.
+const INK: RGB = [205, 228, 247];
+const SHEET: RGB = [0, 40, 76];
+const CUT: RGB = [153, 214, 255];
 
 const paint: Record<string, Record<Side, RGB>> = {
-  wall: { front: [238, 244, 240], right: [190, 208, 198], back: [206, 220, 212], left: [176, 196, 186], top: [255, 255, 255] },
-  orange: { front: [255, 91, 31], right: [209, 64, 12], back: [224, 74, 20], left: [196, 60, 12], top: [255, 150, 108] },
-  plant: { front: [128, 158, 146], right: [92, 124, 112], back: [104, 136, 124], left: [88, 120, 108], top: [168, 194, 182] },
+  wall: { front: [238, 246, 252], right: [172, 202, 227], back: [196, 218, 236], left: [156, 188, 216], top: [255, 255, 255] },
+  lime: { front: [223, 247, 63], right: [178, 203, 30], back: [190, 214, 40], left: [168, 192, 28], top: [241, 252, 168] },
+  plant: { front: [120, 156, 188], right: [84, 122, 156], back: [96, 134, 168], left: [80, 116, 150], top: [168, 196, 220] },
 };
 
 const rows = [0, 3.3, 6.6];
@@ -36,19 +37,17 @@ const bays = (wall: Wall, floors: number[], from = [0, 1, 2, 3]): Opening[] => f
 const boxes: { at: Bounds; tone: string; glass: Opening[] }[] = [
   { at: [0, 8, 0, 8, 0, 9.9], tone: 'wall', glass: [...bays('front', rows), ...bays('back', rows), ...bays('left', rows), ...bays('right', [0, 6.6], [0]), ...bays('right', [3.3])] },
   { at: [8, 15, 2, 8, 0, 3.5], tone: 'wall', glass: [['front', 8.45, 9.8, 0.4, 2.8], ['front', 10.2, 12.8, 0, 2.8], ['front', 13.2, 14.55, 0.4, 2.8], ['right', 2.5, 4.1, 0.85, 2.65], ['right', 4.5, 5.7, 0, 2.65], ['right', 6.1, 7.6, 0.85, 2.65], ['back', 8.6, 10.6, 0.85, 2.65], ['back', 11.4, 14.2, 0.85, 2.65]] },
-  { at: [8, 12.6, 3, 8, 6.6, 9.9], tone: 'orange', glass: [['front', 8.5, 12.1, 7.35, 9.25], ['right', 3.6, 7.4, 7.35, 9.25], ['back', 9, 12, 7.35, 9.25]] },
+  { at: [8, 12.6, 3, 8, 6.6, 9.9], tone: 'lime', glass: [['front', 8.5, 12.1, 7.35, 9.25], ['right', 3.6, 7.4, 7.35, 9.25], ['back', 9, 12, 7.35, 9.25]] },
   { at: [1.5, 4.8, 1.5, 4.2, 9.9, 11.2], tone: 'plant', glass: [] },
   { at: [5.4, 6.8, 4.6, 6.4, 9.9, 10.7], tone: 'plant', glass: [] },
-  { at: [9.9, 13.1, 8, 9.5, 2.85, 3.1], tone: 'orange', glass: [] },
+  { at: [9.9, 13.1, 8, 9.5, 2.85, 3.1], tone: 'lime', glass: [] },
 ];
 const trees = [[17, 0.6, 1.5, 4.4], [-1.2, 2.2, 1.2, 3.5], [3.2, 10.6, 0.95, 2.7]];
-const people = [[8.9, 10.5], [13.9, 10.4], [14.7, 10]];
 
-type Item = { at: Bounds; box?: number; tree?: number; man?: number };
+type Item = { at: Bounds; box?: number; tree?: number };
 const items: Item[] = [
   ...boxes.map(({ at }, box) => ({ at, box })),
   ...trees.map(([x, y, r, top], tree) => ({ at: [x - r, x + r, y - r, y + r, 0, top] as Bounds, tree })),
-  ...people.map(([x, y], man) => ({ at: [x - 0.2, x + 0.2, y - 0.2, y + 0.2, 0, 1.8] as Bounds, man })),
 ];
 
 const corners = ([x0, x1, y0, y1, z0, z1]: Bounds, side: Side): number[] =>
@@ -140,14 +139,14 @@ function draw(c: CanvasRenderingContext2D, w: number, h: number, cloud: ReturnTy
     if (ground > 0.01) {
       c.globalAlpha = ground;
       shape(corners(PLATE, 'top'));
-      c.fillStyle = '#c9d9d0';
+      c.fillStyle = '#0c3f70';
       c.fill();
-      c.strokeStyle = 'rgba(255,255,255,.55)';
+      c.strokeStyle = 'rgba(153,214,255,.16)';
       c.lineWidth = 1;
       for (let x = 0; x <= 18; x += 2) stroke([x, PLATE[2], 0, x, PLATE[3], 0]);
       for (let y = 0; y <= 12; y += 2) stroke([PLATE[0], y, 0, PLATE[1], y, 0]);
       // Shadows fall to the back left.
-      c.fillStyle = '#a9c0b4';
+      c.fillStyle = '#062f58';
       for (const { at } of boxes.slice(0, 3)) {
         const z = Math.min(at[5], top);
         if (z <= at[4]) continue;
@@ -180,9 +179,9 @@ function draw(c: CanvasRenderingContext2D, w: number, h: number, cloud: ReturnTy
         for (const side of SIDES) {
           const facing = side === 'top' ? camera[2] : side === 'front' ? camera[1] : side === 'back' ? -camera[1] : side === 'right' ? camera[0] : -camera[0];
           if (facing <= 0.001) continue;
-          const fill = side === 'top' && at[5] > top ? SIGNAL : paint[tone][side];
+          const fill = side === 'top' && at[5] > top ? CUT : paint[tone][side];
           shape(corners(cut, side));
-          c.fillStyle = mix(fill, WHITE, ink);
+          c.fillStyle = mix(fill, SHEET, ink);
           c.fill();
           c.strokeStyle = mix(fill, INK, ink);
           c.stroke();
@@ -190,48 +189,41 @@ function draw(c: CanvasRenderingContext2D, w: number, h: number, cloud: ReturnTy
             if (hole[0] !== side || hole[3] >= top) continue;
             const g = pane(at, hole, top);
             shape(corners(g, side));
-            c.fillStyle = mix(side === 'front' ? [38, 110, 104] : [24, 78, 72], [226, 236, 230], ink);
+            c.fillStyle = mix(side === 'front' ? [0, 112, 184] : [0, 72, 132], [8, 60, 106], ink);
             c.fill();
-            c.strokeStyle = mix(side === 'front' ? [38, 110, 104] : [24, 78, 72], INK, ink);
+            c.strokeStyle = mix(side === 'front' ? [0, 112, 184] : [0, 72, 132], INK, ink);
             c.stroke();
             if (hole[4] > top) continue;
             // A light edge along the sill, and a mullion in the middle once the pane is wide enough.
             const a = (hole[1] + hole[2]) / 2;
             const z = [g[4], g[5]];
             const spot = side === 'front' ? [a, at[3]] : side === 'back' ? [a, at[2]] : side === 'right' ? [at[1], a] : [at[0], a];
-            c.strokeStyle = mix([168, 214, 202], INK, ink, 0.75);
+            c.strokeStyle = mix([153, 214, 255], INK, ink, 0.75);
             stroke([spot[0], spot[1], z[0], spot[0], spot[1], z[1]]);
           }
         }
-      } else if (item.tree !== undefined) {
-        const [x, y, r, high] = trees[item.tree];
+      } else {
+        const [x, y, r, high] = trees[item.tree!];
         // The right-hand tree makes way for the level marks.
         c.globalAlpha = item.tree ? 1 : 1 - ink;
         const grow = clamp(top / high);
         const size = r * unit * grow;
         const cx = px(x, y);
         const cz = py(x, y, (high - r) * grow);
-        c.strokeStyle = mix([122, 88, 62], INK, ink);
+        c.strokeStyle = mix([109, 76, 54], INK, ink);
         c.lineWidth = Math.max(1, unit * 0.16 * (1 - ink * 0.6));
         stroke([x, y, 0, x, y, (high - r) * grow]);
         c.lineWidth = 1.2;
-        c.beginPath(); c.arc(cx, cz, size, 0, 7); c.fillStyle = mix([47, 142, 108], WHITE, ink); c.fill(); if (ink > 0.02) { c.strokeStyle = mix([47, 142, 108], INK, ink); c.stroke(); }
-        c.beginPath(); c.arc(cx + size * 0.28, cz - size * 0.28, size * 0.6, 0, 7); c.fillStyle = mix([112, 190, 120], WHITE, ink); c.fill(); if (ink > 0.5) c.stroke();
+        c.beginPath(); c.arc(cx, cz, size, 0, 7); c.fillStyle = mix([62, 126, 92], SHEET, ink); c.fill(); if (ink > 0.02) { c.strokeStyle = mix([62, 126, 92], INK, ink); c.stroke(); }
+        c.beginPath(); c.arc(cx + size * 0.28, cz - size * 0.28, size * 0.6, 0, 7); c.fillStyle = mix([104, 168, 120], SHEET, ink); c.fill(); if (ink > 0.5) c.stroke();
         c.globalAlpha = 1;
-      } else {
-        const [x, y] = people[item.man!];
-        if (top < 1.8) continue;
-        c.strokeStyle = mix(item.man === 1 ? SIGNAL : [16, 49, 43], INK, ink);
-        c.lineWidth = Math.max(1.5, unit * 0.28);
-        stroke([x, y, 0.15, x, y, 1.15]);
-        c.beginPath(); c.arc(px(x, y), py(x, y, 1.6), Math.max(1.2, unit * 0.15), 0, 7); c.fillStyle = c.strokeStyle; c.fill();
       }
     }
     // The plane that turns points into solids on its way up.
     if (view.rise > 0.001 && view.rise < 0.999) {
       shape([PLATE[0], PLATE[2], top, PLATE[1], PLATE[2], top, PLATE[1], PLATE[3], top, PLATE[0], PLATE[3], top]);
-      c.fillStyle = 'rgba(255,91,31,.14)'; c.fill();
-      c.strokeStyle = 'rgb(255,91,31)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = 'rgba(1,173,255,.16)'; c.fill();
+      c.strokeStyle = 'rgb(1,173,255)'; c.lineWidth = 1.6; c.stroke();
     }
   }
 
@@ -242,7 +234,7 @@ function draw(c: CanvasRenderingContext2D, w: number, h: number, cloud: ReturnTy
     for (const { side, band, list } of cloud) {
       const facing = side === 0 ? camera[1] : side === 1 ? -camera[1] : side === 2 ? camera[0] : side === 3 ? -camera[0] : 1;
       c.globalAlpha = facing > 0 ? (side === 6 ? 0.75 : 1) : 0.16;
-      c.fillStyle = mix(RAMP[band], WHITE, 0);
+      c.fillStyle = `rgb(${RAMP[band].join(',')})`;
       for (let i = 0; i < list.length; i += 4) {
         const z = list[i + 2];
         if (z < top || list[i + 3] > view.seen) continue;
@@ -258,13 +250,13 @@ function draw(c: CanvasRenderingContext2D, w: number, h: number, cloud: ReturnTy
     c.globalAlpha = clamp(1 - view.rise * 5);
     if (c.globalAlpha > 0) {
       const [x, y] = SCANNER;
-      c.strokeStyle = 'rgba(255,194,61,.5)';
+      c.strokeStyle = 'rgba(223,247,63,.55)';
       c.lineWidth = 0.8;
       for (let i = 0; i < rays.length; i += 2) { c.beginPath(); c.moveTo(px(x, y), py(x, y, 1.7)); c.lineTo(rays[i], rays[i + 1]); c.stroke(); }
-      c.strokeStyle = '#f3f6f4';
+      c.strokeStyle = '#ffffff';
       c.lineWidth = Math.max(1.4, unit * 0.07);
       for (const a of [0.4, 2.5, 4.6]) stroke([x, y, 1.4, x + Math.cos(a) * 0.6, y + Math.sin(a) * 0.6, 0]);
-      c.fillStyle = '#ff5b1f';
+      c.fillStyle = '#dff73f';
       const s = Math.max(5, unit * 0.46);
       c.fillRect(px(x, y) - s / 2, py(x, y, 1.75) - s / 2, s, s);
     }
@@ -298,7 +290,7 @@ function draw(c: CanvasRenderingContext2D, w: number, h: number, cloud: ReturnTy
       const X = px(15.7, y); const Y = py(15.7, y, z); const far = X + (px(19.4, y) - X) * t;
       c.beginPath(); c.moveTo(X, Y); c.lineTo(far, Y); c.stroke();
       c.globalAlpha = t;
-      c.fillStyle = 'rgb(255,91,31)';
+      c.fillStyle = 'rgb(223,247,63)';
       c.beginPath(); c.moveTo(X + 8, Y); c.lineTo(X + 3, Y - 7); c.lineTo(X + 13, Y - 7); c.closePath(); c.fill();
       c.fillStyle = c.strokeStyle;
       c.fillText(label, X + 17, Y - 5);
@@ -390,15 +382,12 @@ export default function Stage({ children, still }: { children: ReactNode; still:
         <noscript>{still}</noscript>
       </div>
       <div className="modes" data-paused={playing ? undefined : ''}>
-        <p aria-live="off">{MODES[mode].note}</p>
-        <div>
           {MODES.map((item, i) => (
             <button key={item.id} type="button" aria-pressed={mode === i} onClick={() => show(i)}>
               {item.label}{mode === i && <i key={mode} style={{ animationDuration: `${item.time}ms` }} />}
             </button>
           ))}
           <button type="button" className="hold" aria-label={playing ? 'Pause the animation' : 'Play the animation'} onClick={() => play(!playing)}><Icon name={playing ? 'pause' : 'play'} size={16} weight={8} /></button>
-        </div>
       </div>
     </section>
   );

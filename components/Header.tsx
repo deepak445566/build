@@ -26,12 +26,10 @@ export default function Header({ art }: { art: ReactNode[] }) {
 
   return (
     <header className="top" ref={bar}>
-      <i className="progress" />
-      <Link href={LANDING} className="brand" onClick={close}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.500V22.500L16 29 4 22.500V9.500Z" fill="#10312b" /><path d="M16 3 28 9.500 16 16 4 9.500Z" fill="#ffc23d" /><path d="M16 16 28 9.500V22.500L16 29Z" fill="#ff5b1f" /></svg>{site.name}</Link>
+      <Link href={LANDING} className="brand" onClick={close}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.500V22.500L16 29 4 22.500V9.500Z" fill="#00284c" /><path d="M16 3 28 9.500 16 16 4 9.500Z" fill="#dff73f" /><path d="M16 16 28 9.500V22.500L16 29Z" fill="#01adff" /></svg>{site.name}</Link>
       <button type="button" className="burger" aria-expanded={drawer} aria-controls="menu" aria-label={drawer ? 'Close menu' : 'Open menu'} onClick={() => { setDrawer(!drawer); setOpen(null); }}><span /><span /><span /></button>
       <div id="menu" className={`menu${drawer ? ' open' : ''}`}>
         <nav aria-label="Main">
-          <Link href={`${LANDING}#overview`} onClick={close}>About</Link>
           {menus.map((menu, i) => (
             <div key={menu.label} className="drop" onPointerEnter={hover(menu.label)} onPointerLeave={hover(null)}>
               <button type="button" aria-expanded={open === menu.label} aria-controls={`mega-${i}`} onClick={(event) => press(menu.label, (event.nativeEvent as PointerEvent).pointerType === 'mouse')}>
@@ -53,7 +51,9 @@ export default function Header({ art }: { art: ReactNode[] }) {
               </div>
             </div>
           ))}
-          <Link href="/contact" onClick={close}>Contact Us</Link>
+          <Link href={`${LANDING}#how-it-works`} onClick={close}>How it works</Link>
+          <Link href={`${LANDING}#faqs`} onClick={close}>Questions</Link>
+          <Link href="/contact" onClick={close}>Contact</Link>
         </nav>
         <div className="actions">
           <a href={`mailto:${site.email}`} className="pill outline">Email us</a>

@@ -3,12 +3,12 @@ import type { IconName } from '@/components/Icons';
 type Item = { id: string; icon: IconName; title: string; text: string };
 
 export const categories: Item[] = [
-  { id: 'as-built', icon: 'scan', title: 'As-built modeling', text: 'Laser scans become a measured 3D model and matching 2D drawings, so renovation and coordination can start from what is really there in the building.' },
-  { id: 'feasibility', icon: 'grid', title: 'Feasibility modeling', text: 'Simple early models let you compare options, test an idea and judge a site before money goes into design.' },
-  { id: 'design', icon: 'design', title: 'Design modeling', text: 'Architectural, structural and MEP models with matching sheets, all of them set up to your own standards for the SD, DD and CD project stages.' },
-  { id: 'constructability', icon: 'layers', title: 'Constructability modeling', text: 'Models for general contractors that bring the trades together, so that clashes are found before work starts on site.' },
-  { id: 'fabrication', icon: 'pipe', title: 'Fabrication modeling', text: 'Shop-level models and installation drawings for parts that are made off site and then fitted only once in place.' },
-  { id: 'final-as-built', icon: 'handover', title: 'Final as-built modeling', text: 'A model that records what was really built, ready for the owner to run the building from and to plan all later changes with.' },
+  { id: 'as-built', icon: 'scan', title: 'As-built modeling', text: 'The building as it stands today, measured from your scan. Usually LOD 200 to 300.' },
+  { id: 'feasibility', icon: 'grid', title: 'Feasibility modeling', text: 'Blocks and floor areas, to compare options before money goes into design. LOD 100.' },
+  { id: 'design', icon: 'design', title: 'Design modeling', text: 'Architecture, structure and MEP, with the sheets to match. LOD 200 to 300.' },
+  { id: 'constructability', icon: 'layers', title: 'Constructability modeling', text: 'Every trade in one model, so clashes are found before site work. LOD 350.' },
+  { id: 'fabrication', icon: 'pipe', title: 'Fabrication modeling', text: 'Shop-level parts with their real sizes and connections. LOD 400.' },
+  { id: 'final-as-built', icon: 'handover', title: 'Final as-built modeling', text: 'What was really built, for the owner to run the building from. LOD 500.' },
 ];
 
 export const steps: Item[] = [
@@ -21,20 +21,20 @@ export const steps: Item[] = [
 ];
 
 export const benefits = [
-  ['Fewer clashes on site', 'Reliable as-built and design models keep every team aligned and reduce costly clashes on site.'],
-  ['Faster reviews', 'Clear 2D drawings make reviews faster, submittals cleaner and the work in the field more efficient.'],
-  ['A simpler handover', 'Consistent files improve quality, cut down rework and make the final project handover much simpler.'],
+  ['Clashes get fixed on screen', 'Moving a duct in the model takes minutes. Moving it on site means stopping work.'],
+  ['Reviews take less time', 'Plans, sections and model come from one file, so they all say the same thing.'],
+  ['Handover is not a hunt for files', 'The owner gets one set, with names and levels that can be followed later.'],
 ] as const;
 
 export const addons = [
-  { id: 'scan-to-bim', art: 'scanToBim', title: 'Scan to BIM', text: 'We turn your point cloud into a 3D Revit model of the building exactly as it stands today, ready for renovation planning, record drawings, and for architectural, structural or MEP coordination.' },
-  { id: 'scan-to-plan', art: 'scanToPlan', title: 'Scan to Plan', text: 'We trace laser scan data into measured 2D drawings, so your team can plan changes, price the work and coordinate trades without going back to site to measure.' },
+  { id: 'scan-to-bim', art: 'scanToBim', title: 'Scan to BIM', text: 'We trace your point cloud in Revit: walls, floors, openings, structure and visible services.' },
+  { id: 'scan-to-plan', art: 'scanToPlan', title: 'Scan to Plan', text: 'Floor plans, sections and elevations drawn from the scan, so nobody has to go back and measure.' },
 ] as const;
 
 export const industries = [
-  { id: 'data-centers', art: 'dataCenters', title: 'Data centers', text: 'Detailed models help teams route services, plan capacity and build in phases around equipment that has to keep running.' },
-  { id: 'education', art: 'education', title: 'Higher education & K12', text: 'Measured models and drawings of existing buildings make campus renovations easier to plan, easier to price and to maintain.' },
-  { id: 'infrastructure', art: 'infrastructure', title: 'Infrastructure', text: 'Models built to agreed standards help teams check how large civil works go together, stage by stage, with far less rework on site later on.' },
+  { id: 'data-centers', art: 'dataCenters', title: 'Data centers', text: 'Racks, cooling and cable trays in one model, to plan changes around equipment that stays on.' },
+  { id: 'education', art: 'education', title: 'Higher education & K12', text: 'Old campus buildings modeled as they are, so a renovation can be priced from drawings.' },
+  { id: 'infrastructure', art: 'infrastructure', title: 'Infrastructure', text: 'Bridges, culverts and station works, modeled stage by stage.' },
 ] as const;
 
 export const faqs = [
@@ -46,30 +46,27 @@ export const faqs = [
 
 type Link = { id: string; title: string; text?: string };
 type Column = { title: string; icon?: IconName; tone?: string; items: Link[] };
-type Menu = { label: string; art: 'scanToBim' | 'infrastructure' | 'intro'; card: { title: string; text: string; to: string }; quote?: boolean; columns: Column[] };
+type Menu = { label: string; art: 'scanToBim' | 'infrastructure'; card: { title: string; text: string; to: string }; quote?: boolean; columns: Column[] };
 
 export const menus: Menu[] = [
   { label: 'Services', art: 'scanToBim', quote: true, card: { title: 'See how it works', text: 'Six steps from brief to files', to: 'how-it-works' }, columns: [
-    { title: 'Scan', icon: 'scan', tone: '#2fa37c', items: [
+    { title: 'Scan', icon: 'scan', tone: '#dff73f', items: [
       { id: 'scan-to-bim', title: 'Scan to BIM', text: 'A 3D model made from your point cloud' },
       { id: 'scan-to-plan', title: 'Scan to Plan', text: 'Measured 2D drawings made from a scan' },
     ] },
-    { title: 'Model', icon: 'cube', tone: '#ffc23d', items: [
+    { title: 'Model', icon: 'cube', tone: '#01adff', items: [
       { id: 'as-built', title: 'As-built modeling', text: 'The building as it stands today' },
       { id: 'feasibility', title: 'Feasibility modeling', text: 'Quick models to compare options' },
       { id: 'design', title: 'Design modeling', text: 'Models and sheets for SD, DD and CD' },
       { id: 'final-as-built', title: 'Final as-built modeling', text: 'A record model for the owner' },
     ] },
-    { title: 'Build', icon: 'pipe', tone: '#ff5b1f', items: [
+    { title: 'Build', icon: 'pipe', tone: '#99d6ff', items: [
       { id: 'constructability', title: 'Constructability modeling', text: 'Trade coordination before work on site' },
       { id: 'fabrication', title: 'Fabrication modeling', text: 'Shop-level detail for off-site parts' },
       { id: 'step-4', title: '2D sheet production', text: 'Plans, sections and details on your sheets' },
     ] },
   ] },
-  { label: 'Solutions', art: 'infrastructure', card: { title: 'Tell us about your project', text: 'We reply by email', to: 'form' }, columns: [
-    { title: 'Industries', items: industries.map(({ id, title }) => ({ id, title })) },
-  ] },
-  { label: 'Resources', art: 'intro', card: { title: 'Questions and answers', text: 'What people ask first', to: 'faqs' }, columns: [
-    { title: 'Resources', items: [{ id: 'benefits', title: 'Benefits' }, { id: 'categories', title: 'Modeling categories' }, { id: 'how-it-works', title: 'How it works' }, { id: 'faqs', title: 'FAQs' }] },
+  { label: 'Industries', art: 'infrastructure', card: { title: 'Tell us about your building', text: 'We reply by email', to: 'form' }, columns: [
+    { title: 'Industries', items: industries.map(({ id, title, text }) => ({ id, title, text })) },
   ] },
 ];

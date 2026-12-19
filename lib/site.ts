@@ -5,7 +5,7 @@ export const site = {
   email: 'hello@example.com',
   phone: '+91 00000 00000',
   address: 'Your office address',
-  // Put your own profile links between the quotes. Once live is true, icons without a link are left off.
+  // Put your own profile links between the quotes. Icons without a link are left off.
   social: { facebook: '', instagram: '', linkedin: '', x: '', youtube: '' },
   // Set to true once the details above are your own. Until then search engines are asked to stay away.
   live: false,
@@ -26,8 +26,7 @@ export const photos: Record<'intro' | 'scanToBim' | 'scanToPlan' | 'showcase' | 
   infrastructure: null, // 382 x 436
 };
 
-// Only real clients and their own words. While these are empty, sample boxes show in their place;
-// once live is true, an empty section is left off the page.
+// Only real clients and their own words. While these are empty, the section is left off the page.
 export const clients: { name: string; logo: string }[] = [];
 export const testimonials: { quote: string; person: string; company: string }[] = [];
 

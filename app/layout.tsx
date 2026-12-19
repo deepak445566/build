@@ -16,18 +16,14 @@ export const metadata: Metadata = {
   robots: { index: site.live, follow: site.live },
 };
 
-export const viewport: Viewport = { themeColor: '#0b241f', viewportFit: 'cover' };
+export const viewport: Viewport = { themeColor: '#00284c', viewportFit: 'cover' };
 
 const columns: [string, [string, string][]][] = [
-  ['Navigate', [['About', '#overview'], ['Services', '#scan-to-bim'], ['Industries', '#industries'], ['FAQs', '#faqs'], ['Contact', '/contact']]],
-  ['Main Services', [['Scan to BIM', '#scan-to-bim'], ['Scan to Plan', '#scan-to-plan'], ['Modeling', '#categories']]],
-  ['Explore More', [['Benefits', '#benefits'], ['How it works', '#how-it-works'], ['Get a quote', '#form']]],
+  ['Services', [['Scan to BIM', '#scan-to-bim'], ['Scan to Plan', '#scan-to-plan'], ['Modeling', '#categories'], ['2D sheets', '#step-4']]],
+  ['Company', [['How it works', '#how-it-works'], ['Industries', '#industries'], ['Common questions', '#faqs'], ['Contact', '/contact']]],
 ];
 
-const profiles = (Object.entries(site.social) as [MarkName, string][]).filter(([, url]) => url || !site.live);
-
-// The company name across the foot of the page, sized so that any name fills the width.
-const letter = Math.min(190, 1560 / site.name.length);
+const profiles = (Object.entries(site.social) as [MarkName, string][]).filter(([, url]) => url);
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   for (const font of ['anybody', 'instrument-sans']) preload(`/fonts/${font}.woff2`, { as: 'font', type: 'font/woff2', crossOrigin: 'anonymous' });
@@ -38,12 +34,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header art={menus.map((menu) => <Art key={menu.label} name={menu.art} />)} />
         <main id="main">{children}</main>
         <footer>
-          <svg className="wordmark" viewBox={`0 0 1000 ${letter * 0.96}`} aria-hidden="true"><text y={letter * 0.75} fontSize={letter} textLength="1000" lengthAdjust="spacingAndGlyphs">{site.name}</text></svg>
           <div className="foot">
             <div className="foot-brand">
               <strong>{site.name}</strong>
               <address><a href={`mailto:${site.email}`}>{site.email}</a><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a><span>{site.address}</span></address>
-              {profiles.length > 0 && <p>{profiles.map(([name, url]) => url ? <a key={name} href={url}><Mark name={name} /></a> : <span key={name}><Mark name={name} /></span>)}</p>}
+              {profiles.length > 0 && <p>{profiles.map(([name, url]) => <a key={name} href={url}><Mark name={name} /></a>)}</p>}
             </div>
             {columns.map(([title, links]) => (
               <nav key={title} aria-label={title}>

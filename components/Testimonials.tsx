@@ -70,7 +70,7 @@ export default function Testimonials({ quotes }: { quotes: Quote[] }) {
       <ul ref={track} tabIndex={0} aria-label="Testimonials">
         {(loop ? [1, 0, 2] : [0]).flatMap((copy, place) => quotes.map((item, i) => (
           <li key={`${place}-${i}`} aria-hidden={copy > 0 || undefined}>
-            <svg viewBox="0 0 55 48" fill="#ff5b1f" aria-hidden="true"><path d="M24 0v8c-7 0-11 4-11 11h7a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V21C0 8 8 0 24 0ZM55 0v8c-7 0-11 4-11 11h7a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4V21C31 8 39 0 55 0Z" /></svg>
+            <svg viewBox="0 0 55 48" fill="#99d6ff" aria-hidden="true"><path d="M24 0v8c-7 0-11 4-11 11h7a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V21C0 8 8 0 24 0ZM55 0v8c-7 0-11 4-11 11h7a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H35a4 4 0 0 1-4-4V21C31 8 39 0 55 0Z" /></svg>
             <blockquote>{item.quote}</blockquote>
             <p className="who">{item.person}<span>{item.company}</span></p>
           </li>
