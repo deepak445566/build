@@ -382,6 +382,9 @@ footer a:hover { color: var(--lime); }
   .stories li { padding: 30px 30px 40px; }
   .stories blockquote { font-size: 20px; line-height: 25px; }
   .addon .art { height: auto; aspect-ratio: 291 / 184; }
+  .faq-frame > div { padding: 60px 40px; }
+  .faqs summary { font-size: 28px; line-height: 38px; }
+  .faqs details p { font-size: 18px; }
   .foot-brand { padding-right: 16px; }
   .foot-brand strong { font-size: 24px; }
 }
@@ -470,8 +473,12 @@ footer a:hover { color: var(--lime); }
 
   .landing > .faqs { padding-bottom: 60px; }
   .faq-frame { display: block; }
-  .faqs h2 { padding: 21px 21px 0; }
-  .faq-frame > div { padding: 10px 31px; border: 0; }
+  .faqs h2 { padding: 40px 21px 10px; }
+  .faq-frame > div { padding: 10px 21px 30px; border: 0; }
+  .faqs details, .faqs details[open] { margin: 0; border-bottom: 1px solid var(--line); }
+  .faqs details:last-child { border: 0; }
+  .faqs summary { gap: 16px; padding: 18px 0; font-size: 20px; line-height: 28px; }
+  .faqs details p { padding: 0 0 20px; font-size: 16px; }
 
   .landing > .support, .support { padding-inline: 20px; }
   .support-head { min-height: 278px; padding: 30px 10px 0; }
