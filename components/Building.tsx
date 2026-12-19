@@ -1,7 +1,6 @@
 'use client';
-import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react';
 import { at, dice, flat, front, quad, side, type P } from '@/lib/iso';
-import Icon from './Icons';
 
 // One building drawn twice from the same geometry: as scan points and as a solid model.
 type Opening = [a0: number, a1: number, z0: number, z1: number];
@@ -21,8 +20,8 @@ const headMain = mainSide.map(([a, b, , d]) => side(8, a, b, d - 0.22, d)).join(
 
 const box = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number) => (
   <>
-    <path d={front(y1, x0, x1, z0, z1)} fill="#8db4d6" />
-    <path d={side(x1, y0, y1, z0, z1)} fill="#cfe3f3" />
+    <path d={front(y1, x0, x1, z0, z1)} fill="#b3c8be" />
+    <path d={side(x1, y0, y1, z0, z1)} fill="#dbe7e0" />
     <path d={flat(z1, x0, x1, y0, y1)} fill="#ffffff" />
   </>
 );
@@ -63,85 +62,41 @@ const WIDTH = 735;
 // Everything left of --split (0 to 100) shows the scan, everything right of it the model.
 const shift = (from: number) => ({ transform: `translateX(calc((var(--split) - ${from}) * ${WIDTH / 100}px))` });
 
-export function BuildingDrawing({ split, viewBox, label }: { split?: number; viewBox: string; label: string }) {
+export function BuildingDrawing({ split, viewBox, label, whole }: { split?: number; viewBox: string; label: string; whole?: boolean }) {
   const id = useId();
   return (
-    <svg viewBox={viewBox} preserveAspectRatio="xMidYMid slice" role="img" aria-label={label} style={{ background: '#00284c', '--split': split } as CSSProperties}>
+    <svg viewBox={viewBox} preserveAspectRatio={whole ? 'xMidYMid meet' : 'xMidYMid slice'} role="img" aria-label={label} style={{ background: '#0b241f', '--split': split } as CSSProperties}>
       <defs>
-        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#01adff" /><stop offset="1" stopColor="#005198" /></linearGradient>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3fa893" /><stop offset="1" stopColor="#145a52" /></linearGradient>
         <clipPath id={`${id}s`}><rect x={LEFT} y="-320" width={WIDTH} height="720" style={shift(100)} /></clipPath>
         <clipPath id={`${id}m`}><rect x={LEFT} y="-320" width={WIDTH} height="720" style={shift(0)} /></clipPath>
       </defs>
-      <path d={flat(0, -2, 17, -2, 11)} fill="#0d4274" />
-      <path d={quad([-2, 11, 0], [17, 11, 0], [17, 11, -0.4], [-2, 11, -0.4])} fill="#06305a" />
-      <path d={quad([17, -2, 0], [17, 11, 0], [17, 11, -0.4], [17, -2, -0.4])} fill="#0a3a69" />
+      <path d={flat(0, -2, 17, -2, 11)} fill="#1a4a40" />
+      <path d={quad([-2, 11, 0], [17, 11, 0], [17, 11, -0.4], [-2, 11, -0.4])} fill="#0f332c" />
+      <path d={quad([17, -2, 0], [17, 11, 0], [17, 11, -0.4], [17, -2, -0.4])} fill="#14413a" />
 
       <g clipPath={`url(#${id}m)`}>
-        <path d={quad([0, 8, 0], [14, 8, 0], [12.6, 10.4, 0], [-1.4, 10.4, 0])} fill="#06305a" />
+        <path d={quad([0, 8, 0], [14, 8, 0], [12.6, 10.4, 0], [-1.4, 10.4, 0])} fill="#0f332c" />
         {box(0, 8, 0, 8, 0, 9.6)}
-        <path d={flat(9.6, 0.4, 7.6, 0.4, 7.6)} fill="#c5dff2" />
+        <path d={flat(9.6, 0.4, 7.6, 0.4, 7.6)} fill="#c4d6cc" />
         {box(1.6, 4.8, 1.6, 4.4, 9.6, 11)}
         {box(5.4, 6.8, 4.8, 6.6, 9.6, 10.4)}
         <path d={glassMain} fill={`url(#${id}g)`} />
-        <path d={headMain} fill="#00284c" opacity=".55" />
+        <path d={headMain} fill="#0b241f" opacity=".55" />
         {box(8, 14, 2, 8, 0, 3.4)}
-        <path d={flat(3.4, 8.3, 13.7, 2.3, 7.7)} fill="#c5dff2" />
-        {[8.9, 10.6, 12.3].map((a) => <path key={a} d={flat(3.4, a, a + 1, 3, 7)} fill="#01adff" />)}
+        <path d={flat(3.4, 8.3, 13.7, 2.3, 7.7)} fill="#c4d6cc" />
+        {[8.9, 10.6, 12.3].map((a) => <path key={a} d={flat(3.4, a, a + 1, 3, 7)} fill="#3fa893" />)}
         <path d={glassFront} fill={`url(#${id}g)`} />
-        <path d={headFront} fill="#00284c" opacity=".55" />
+        <path d={headFront} fill="#0b241f" opacity=".55" />
         <path d={glassWing} fill={`url(#${id}g)`} />
         {box(14, 15.1, 4, 6, 2.6, 2.85)}
         <path d={`M${at([8, 8, 0])}L${at([8, 8, 9.6])}M${at([14, 8, 0])}L${at([14, 8, 3.4])}M${at([0, 8, 9.6])}L${at([8, 8, 9.6])}L${at([8, 0, 9.6])}`} stroke="#fff" strokeWidth="1.6" fill="none" />
       </g>
 
       <g clipPath={`url(#${id}s)`} fill="none" strokeLinecap="round" strokeWidth="2.3">
-        {cloud.map((d, i) => <path key={i} d={d} stroke={['#dff73f', '#99d6ff', '#ffffff'][i]} />)}
+        {cloud.map((d, i) => <path key={i} d={d} stroke={['#3fb08f', '#ffc23d', '#ff5b1f'][i]} />)}
       </g>
-      <path d={`M${LEFT} -292V364`} stroke="#dff73f" strokeWidth="2" style={shift(0)} />
+      <path d={`M${LEFT} -900V1200`} stroke="#ff5b1f" strokeWidth="3" style={shift(0)} />
     </svg>
-  );
-}
-
-// Sits where the film is on the landing page. It sweeps between scan and model by itself until it is paused or dragged.
-export default function Building() {
-  const id = useId();
-  const box = useRef<HTMLElement>(null);
-  const turn = useRef(-0.18);
-  const [playing, setPlaying] = useState(true);
-
-  useEffect(() => {
-    const film = box.current;
-    if (!playing || !film) return;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setPlaying(false); return; }
-    const slider = film.querySelector('input')!;
-    let frame = 0;
-    let last = 0;
-    const step = (now: number) => {
-      turn.current += last ? (now - last) / 2200 : 0;
-      last = now;
-      const split = 50 + 38 * Math.sin(turn.current);
-      film.style.setProperty('--split', split.toFixed(2));
-      slider.value = String(Math.round(split));
-      frame = requestAnimationFrame(step);
-    };
-    const watcher = new IntersectionObserver(([entry]) => {
-      cancelAnimationFrame(frame);
-      last = 0;
-      if (entry.isIntersecting) frame = requestAnimationFrame(step);
-    });
-    watcher.observe(film);
-    return () => { watcher.disconnect(); cancelAnimationFrame(frame); };
-  }, [playing]);
-
-  return (
-    <figure className="film" ref={box} style={{ '--split': 43 } as CSSProperties}>
-      <BuildingDrawing viewBox="-770 -318 1249 704" label="A three-storey building shown as laser scan points on the left and as a solid BIM model on the right" />
-      <button type="button" aria-label={playing ? 'Pause the animation' : 'Play the animation'} onClick={() => setPlaying(!playing)}><Icon name={playing ? 'pause' : 'play'} size={18} weight={7} /></button>
-      <figcaption>
-        <strong>Scan to model</strong>
-        <label htmlFor={id}>Drag to compare</label>
-        <input id={id} type="range" min="0" max="100" defaultValue={43} onInput={(event) => { setPlaying(false); box.current?.style.setProperty('--split', event.currentTarget.value); }} />
-      </figcaption>
-    </figure>
   );
 }

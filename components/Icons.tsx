@@ -20,6 +20,10 @@ const shapes = {
   right: 'M22 12l18 18-18 18',
   pause: 'M18 10v40M42 10v40',
   play: 'M16 8v44l36-22Z',
+  close: 'M12 12l36 36M48 12 12 48',
+  home: 'M5 28 30 7l25 21M12 23v30h36V23M24 53V36h12v17',
+  send: 'M55 5 26 34M55 5 37 55 26 34 5 23Z',
+  help: 'M30 4a26 26 0 1 1 0 52 26 26 0 0 1 0-52ZM22 23c0-5 4-8 8-8s8 3 8 7c0 6-8 6-8 13M30 43v1',
 } as const;
 
 export type IconName = keyof typeof shapes;

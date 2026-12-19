@@ -26,7 +26,8 @@ export default function Header({ art }: { art: ReactNode[] }) {
 
   return (
     <header className="top" ref={bar}>
-      <Link href={LANDING} className="brand" onClick={close}>{site.name}</Link>
+      <i className="progress" />
+      <Link href={LANDING} className="brand" onClick={close}><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 28 9.500V22.500L16 29 4 22.500V9.500Z" fill="#10312b" /><path d="M16 3 28 9.500 16 16 4 9.500Z" fill="#ffc23d" /><path d="M16 16 28 9.500V22.500L16 29Z" fill="#ff5b1f" /></svg>{site.name}</Link>
       <button type="button" className="burger" aria-expanded={drawer} aria-controls="menu" aria-label={drawer ? 'Close menu' : 'Open menu'} onClick={() => { setDrawer(!drawer); setOpen(null); }}><span /><span /><span /></button>
       <div id="menu" className={`menu${drawer ? ' open' : ''}`}>
         <nav aria-label="Main">
@@ -46,7 +47,7 @@ export default function Header({ art }: { art: ReactNode[] }) {
                   ))}
                 </div>
                 <div className="mega-side">
-                  {menu.quote && <Link href={`${LANDING}#form`} className="button blue" onClick={close}><span>Get a quote</span><Arrow /></Link>}
+                  {menu.quote && <Link href={`${LANDING}#form`} className="button" onClick={close}><span>Get a quote</span><Arrow /></Link>}
                   <Link href={`${LANDING}#${menu.card.to}`} className="mega-card" onClick={close}><b>{menu.card.title}</b><span>{menu.card.text}</span><Icon name="up" size={18} weight={6} />{art[i]}</Link>
                 </div>
               </div>

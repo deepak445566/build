@@ -21,10 +21,10 @@ export const steps: Item[] = [
 ];
 
 export const benefits = [
-  'Reliable as-built and design models keep every team aligned and reduce costly clashes on site.',
-  'Clear 2D drawings make reviews faster, submittals cleaner and the work in the field more efficient.',
-  'Consistent files improve quality, cut down rework and make the final project handover much simpler.',
-];
+  ['Fewer clashes on site', 'Reliable as-built and design models keep every team aligned and reduce costly clashes on site.'],
+  ['Faster reviews', 'Clear 2D drawings make reviews faster, submittals cleaner and the work in the field more efficient.'],
+  ['A simpler handover', 'Consistent files improve quality, cut down rework and make the final project handover much simpler.'],
+] as const;
 
 export const addons = [
   { id: 'scan-to-bim', art: 'scanToBim', title: 'Scan to BIM', text: 'We turn your point cloud into a 3D Revit model of the building exactly as it stands today, ready for renovation planning, record drawings, and for architectural, structural or MEP coordination.' },
@@ -50,17 +50,17 @@ type Menu = { label: string; art: 'scanToBim' | 'infrastructure' | 'intro'; card
 
 export const menus: Menu[] = [
   { label: 'Services', art: 'scanToBim', quote: true, card: { title: 'See how it works', text: 'Six steps from brief to files', to: 'how-it-works' }, columns: [
-    { title: 'Scan', icon: 'scan', tone: '#83c410', items: [
+    { title: 'Scan', icon: 'scan', tone: '#2fa37c', items: [
       { id: 'scan-to-bim', title: 'Scan to BIM', text: 'A 3D model made from your point cloud' },
       { id: 'scan-to-plan', title: 'Scan to Plan', text: 'Measured 2D drawings made from a scan' },
     ] },
-    { title: 'Model', icon: 'cube', tone: '#01adff', items: [
+    { title: 'Model', icon: 'cube', tone: '#ffc23d', items: [
       { id: 'as-built', title: 'As-built modeling', text: 'The building as it stands today' },
       { id: 'feasibility', title: 'Feasibility modeling', text: 'Quick models to compare options' },
       { id: 'design', title: 'Design modeling', text: 'Models and sheets for SD, DD and CD' },
       { id: 'final-as-built', title: 'Final as-built modeling', text: 'A record model for the owner' },
     ] },
-    { title: 'Build', icon: 'pipe', tone: '#04d0e6', items: [
+    { title: 'Build', icon: 'pipe', tone: '#ff5b1f', items: [
       { id: 'constructability', title: 'Constructability modeling', text: 'Trade coordination before work on site' },
       { id: 'fabrication', title: 'Fabrication modeling', text: 'Shop-level detail for off-site parts' },
       { id: 'step-4', title: '2D sheet production', text: 'Plans, sections and details on your sheets' },

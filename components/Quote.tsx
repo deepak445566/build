@@ -35,9 +35,9 @@ export default function Quote() {
   return (
     <form className="quote" onSubmit={submit}>
       {fields.map(([name, label, autoComplete, type]) => (
-        <label key={name} className="field">{label}<em>*</em><input name={name} type={type} autoComplete={autoComplete} required maxLength={200} /></label>
+        <label key={name} className="field"><span>{label}<em>*</em></span><input name={name} type={type} autoComplete={autoComplete} required maxLength={200} /></label>
       ))}
-      <label className="field wide">Project Location<em>*</em>
+      <label className="field wide"><span>Project Location<em>*</em></span>
         <select name="location" required defaultValue=""><option value="" disabled hidden />{countries.map((country) => <option key={country}>{country}</option>)}</select>
       </label>
       <fieldset className="wide">
@@ -49,7 +49,7 @@ export default function Quote() {
           </div>
         ))}
       </fieldset>
-      <label className="field wide">Additional Details<em>*</em><textarea name="message" required maxLength={4000} /></label>
+      <label className="field wide"><span>Additional Details<em>*</em></span><textarea name="message" required maxLength={4000} /></label>
       <fieldset className="wide consent">
         <legend>Consent Checkbox</legend>
         <label><input type="checkbox" name="consent" /> I agree to receive emails about your services and news. You will get a reply to this request in any case.</label>
